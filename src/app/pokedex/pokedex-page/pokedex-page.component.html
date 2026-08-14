@@ -1,0 +1,6 @@
+<section class="pokedex-page">
+  <h1 class="pokedex-page__title">Pokédex</h1>
+  <app-pokedex-table (rowSelected)="onRowSelected($event)" />
+</section>
+
+<app-pokemon-detail-panel [pokemonId]="selectedPokemonId()" (closed)="onPanelClosed()" />

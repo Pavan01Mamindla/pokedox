@@ -1,0 +1,17 @@
+<svg [attr.viewBox]="viewBox" class="radar">
+  @for (level of gridLevels; track level) {
+    <polygon class="radar__grid" [attr.points]="gridPolygon(level)" />
+  }
+
+  <polygon class="radar__shape" [attr.points]="polygonPoints()" />
+
+  @for (point of points(); track point.label) {
+    <circle class="radar__dot" [attr.cx]="point.x" [attr.cy]="point.y" r="3" />
+    <text class="radar__label" [attr.x]="point.labelX" [attr.y]="point.labelY" text-anchor="middle">
+      {{ point.label }}
+    </text>
+    <text class="radar__value" [attr.x]="point.x" [attr.y]="point.y - 8" text-anchor="middle">
+      {{ point.value }}
+    </text>
+  }
+</svg>

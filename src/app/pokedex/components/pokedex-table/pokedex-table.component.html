@@ -1,0 +1,147 @@
+<div class="pokedex-table">
+  <div class="pokedex-table__toolbar">
+    <input
+      class="pokedex-table__search"
+      type="text"
+      placeholder="Search by name…"
+      [ngModel]="searchTerm()"
+      (ngModelChange)="onSearchChange($event)"
+      aria-label="Search Pokémon by name"
+    />
+
+    <select
+      class="pokedex-table__type-filter"
+      [ngModel]="typeFilter() ?? ''"
+      (ngModelChange)="onTypeChange($event)"
+      aria-label="Filter by type"
+    >
+      <option value="">All types</option>
+      @for (t of types; track t) {
+        <option [value]="t">{{ t }}</option>
+      }
+    </select>
+
+    <select
+      class="pokedex-table__page-size"
+      [ngModel]="selectors.currentFilters.pageSize"
+      (ngModelChange)="onPageSizeChange(+$event)"
+      aria-label="Rows per page"
+    >
+      @for (size of pageSizeOptions; track size) {
+        <option [value]="size">{{ size }} / page</option>
+      }
+    </select>
+  </div>
+
+  @switch (view().status) {
+    @case ('loading') {
+      @if (view().pageItems.length === 0) {
+        <table class="pokedex-table__table" aria-busy="true">
+          <thead>
+            <tr>
+              <th></th>
+              <th>Name</th>
+              <th>Types</th>
+              <th>HP</th><th>Atk</th><th>Def</th><th>SpA</th><th>SpD</th><th>Spe</th><th>Total</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (row of skeletonRows(); track $index) {
+              <tr>
+                <td><app-skeleton-block width="40px" height="40px" radius="8px" /></td>
+                <td><app-skeleton-block width="90px" /></td>
+                <td><app-skeleton-block width="120px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="24px" /></td>
+                <td><app-skeleton-block width="32px" /></td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      } @else {
+        <ng-container *ngTemplateOutlet="tableTpl" />
+      }
+    }
+    @case ('error') {
+      <app-error-state
+        [message]="view().error ?? 'Failed to load Pokémon.'"
+        (retry)="onRetry()"
+      />
+    }
+    @case ('success') {
+      @if (view().pageItems.length === 0) {
+        <app-empty-state
+          title="No Pokémon found"
+          message="Try a different name or clear the type filter."
+          icon="🔍"
+        />
+      } @else {
+        <ng-container *ngTemplateOutlet="tableTpl" />
+      }
+    }
+    @default {
+      <app-empty-state title="Ready when you are" message="Pokémon will appear here." icon="✨" />
+    }
+  }
+
+  @if (view().totalCount > 0) {
+    <div class="pokedex-table__pagination">
+      <button type="button" [disabled]="selectors.currentFilters.page <= 1" (click)="goToPage(selectors.currentFilters.page - 1)">
+        Prev
+      </button>
+      <span>Page {{ selectors.currentFilters.page }} of {{ view().totalPages }} · {{ view().totalCount }} results</span>
+      <button type="button" [disabled]="selectors.currentFilters.page >= view().totalPages" (click)="goToPage(selectors.currentFilters.page + 1)">
+        Next
+      </button>
+    </div>
+  }
+</div>
+
+<ng-template #tableTpl>
+  <table class="pokedex-table__table">
+    <thead>
+      <tr>
+        <th></th>
+        <th class="pokedex-table__sortable" (click)="onSort('name')">
+          Name <span class="pokedex-table__sort-arrow">{{ sortIndicator('name') }}</span>
+        </th>
+        <th>Types</th>
+        <th class="pokedex-table__sortable" (click)="onSort('hp')">HP <span class="pokedex-table__sort-arrow">{{ sortIndicator('hp') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('attack')">Atk <span class="pokedex-table__sort-arrow">{{ sortIndicator('attack') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('defense')">Def <span class="pokedex-table__sort-arrow">{{ sortIndicator('defense') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('special-attack')">SpA <span class="pokedex-table__sort-arrow">{{ sortIndicator('special-attack') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('special-defense')">SpD <span class="pokedex-table__sort-arrow">{{ sortIndicator('special-defense') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('speed')">Spe <span class="pokedex-table__sort-arrow">{{ sortIndicator('speed') }}</span></th>
+        <th class="pokedex-table__sortable" (click)="onSort('total')">Total <span class="pokedex-table__sort-arrow">{{ sortIndicator('total') }}</span></th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (pokemon of view().pageItems; track pokemon.id) {
+        <tr (click)="onRowClick(pokemon)" class="pokedex-table__row" tabindex="0" (keyup.enter)="onRowClick(pokemon)">
+          <td>
+            @if (pokemon.spriteUrl) {
+              <img [src]="pokemon.spriteUrl" [alt]="pokemon.name" width="36" height="36" loading="lazy" />
+            }
+          </td>
+          <td class="pokedex-table__name">{{ pokemon.name }}</td>
+          <td class="pokedex-table__types">
+            @for (t of pokemon.types; track t) {
+              <app-type-badge [type]="t" />
+            }
+          </td>
+          <td>{{ statFor(pokemon, 'hp') }}</td>
+          <td>{{ statFor(pokemon, 'attack') }}</td>
+          <td>{{ statFor(pokemon, 'defense') }}</td>
+          <td>{{ statFor(pokemon, 'special-attack') }}</td>
+          <td>{{ statFor(pokemon, 'special-defense') }}</td>
+          <td>{{ statFor(pokemon, 'speed') }}</td>
+          <td class="pokedex-table__total">{{ totalStat(pokemon) }}</td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</ng-template>

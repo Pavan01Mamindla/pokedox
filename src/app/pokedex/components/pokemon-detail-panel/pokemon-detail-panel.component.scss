@@ -1,0 +1,139 @@
+.detail-panel__backdrop {
+  position: fixed;
+  inset: 0;
+  background: var(--color-surface-overlay);
+  backdrop-filter: var(--backdrop-blur);
+  z-index: 40;
+}
+
+.detail-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: var(--panel-width);
+  max-width: 100vw;
+  background: var(--color-surface-2);
+  z-index: 41;
+  padding: 28px 22px;
+  overflow-y: auto;
+  box-shadow: -12px 0 40px rgba(0, 0, 0, 0.4);
+  animation: panel-slide-in 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &__close {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    background: rgba(255, 255, 255, 0.06);
+    border: none;
+    color: #fff;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    font-size: 18px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.14);
+    }
+  }
+
+  &__skeleton {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 14px;
+    padding-top: 40px;
+  }
+
+  &__header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 8px;
+    padding-top: 8px;
+  }
+
+  &__name {
+    margin: 0;
+    text-transform: capitalize;
+    font-size: 22px;
+  }
+
+  &__types {
+    display: flex;
+    gap: 6px;
+  }
+
+  &__meta {
+    display: flex;
+    gap: 16px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+  }
+
+  &__chart {
+    margin-top: 24px;
+    text-align: center;
+  }
+
+  &__total {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  &__abilities {
+    margin-top: 20px;
+
+    h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    ul {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    li {
+      background: rgba(255, 255, 255, 0.04);
+      border-radius: var(--radius-sm);
+      padding: 10px 12px;
+    }
+  }
+
+  &__ability-name {
+    font-weight: 600;
+    text-transform: capitalize;
+
+    em {
+      color: var(--color-accent);
+      font-style: normal;
+      font-size: 11px;
+      margin-left: 6px;
+    }
+  }
+
+  &__ability-effect {
+    margin: 4px 0 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  &__no-abilities {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
+
+@keyframes panel-slide-in {
+  from { transform: translateX(24px); opacity: 0; }
+  to { transform: translateX(0); opacity: 1; }
+}

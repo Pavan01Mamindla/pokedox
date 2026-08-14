@@ -1,0 +1,48 @@
+<section class="teams-page">
+  <div class="teams-page__form-col">
+    <app-team-form />
+  </div>
+
+  <div class="teams-page__list-col">
+    <h1 class="teams-page__title">Your teams</h1>
+
+    @switch (state().status) {
+      @case ('loading') {
+        @if (!state().data || state().data!.length === 0) {
+          <div class="teams-page__skeletons">
+            @for (card of skeletonCards; track $index) {
+              <div class="teams-page__skeleton-card">
+                <app-skeleton-block width="60%" height="16px" />
+                <app-skeleton-block width="100%" height="40px" />
+                <app-skeleton-block width="40%" height="12px" />
+              </div>
+            }
+          </div>
+        }
+      }
+      @case ('error') {
+        <app-error-state [message]="state().error ?? 'Failed to load teams.'" (retry)="onRetry()" />
+      }
+      @case ('success') {
+        @if (state().data!.length === 0) {
+          <app-empty-state
+            title="No teams yet"
+            message="Use the form to build your first team."
+            icon="🎒"
+          />
+        } @else {
+          <div class="teams-page__grid">
+            @for (team of state().data!; track team.id) {
+              <app-team-card
+                [team]="team"
+                [isSelected]="selectedTeamId() === team.id"
+                (deleteTeam)="onDelete($event)"
+                (select)="onSelect($event)"
+              />
+            }
+          </div>
+        }
+      }
+    }
+  </div>
+</section>

@@ -1,0 +1,77 @@
+/* Global design tokens — see DEVELOPER_GUIDE.md §9 */
+:root {
+  --color-primary: #007acc;
+  --color-secondary: #6c757d;
+  --color-accent: #ffb414;
+  --color-success: #28a745;
+  --color-danger: #dc3545;
+  --color-warning: #ffc107;
+  --color-surface: #131515;
+  --color-surface-2: #1e2121;
+  --color-surface-3: #262a2a;
+  --color-surface-overlay: rgba(19, 21, 21, 0.75);
+  --panel-width: 420px;
+  --backdrop-blur: blur(16px);
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+  --font-family: "Inter", -apple-system, BlinkMacSystemFont, sans-serif;
+
+  /* Pokémon type colors */
+  --type-normal: #a8a878;
+  --type-fire: #f08030;
+  --type-water: #6890f0;
+  --type-electric: #f8d030;
+  --type-grass: #78c850;
+  --type-ice: #98d8d8;
+  --type-fighting: #c03028;
+  --type-poison: #a040a0;
+  --type-ground: #e0c068;
+  --type-flying: #a890f0;
+  --type-psychic: #f85888;
+  --type-bug: #a8b820;
+  --type-rock: #b8a038;
+  --type-ghost: #705898;
+  --type-dragon: #7038f8;
+  --type-dark: #705848;
+  --type-steel: #b8b8d0;
+  --type-fairy: #ee99ac;
+}
+
+html {
+  background-color: #111212;
+}
+
+body {
+  color-scheme: dark;
+  background-color: var(--color-surface, #131515);
+  color: #ffffff;
+  margin: 0;
+  height: 100%;
+  font-family: var(--font-family);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+@keyframes sk-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.sk-shimmer {
+  animation: sk-shimmer 1.6s infinite;
+  background: linear-gradient(
+    90deg,
+    rgba(255, 255, 255, 0.05),
+    rgba(255, 255, 255, 0.12),
+    rgba(255, 255, 255, 0.05)
+  );
+  background-size: 200% 100%;
+  border-radius: var(--radius-sm);
+}
+
+button {
+  font-family: inherit;
+}

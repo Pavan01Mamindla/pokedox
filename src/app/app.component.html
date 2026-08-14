@@ -1,0 +1,18 @@
+<div class="shell">
+  <header class="shell__nav">
+    <div class="shell__brand">
+      <span class="shell__brand-dot"></span>
+      Mini Pokédex
+    </div>
+    <nav class="shell__links">
+      <a routerLink="/pokedex" routerLinkActive="shell__link--active" class="shell__link">Pokédex</a>
+      <a routerLink="/teams" routerLinkActive="shell__link--active" class="shell__link">Teams</a>
+    </nav>
+  </header>
+
+  <main class="shell__content">
+    <router-outlet />
+  </main>
+
+  <app-toast-host />
+</div>

@@ -1,0 +1,31 @@
+<article class="team-card" [class.team-card--selected]="isSelected()" (click)="onSelect()">
+  <header class="team-card__header">
+    <h3 class="team-card__name">{{ team().name }}</h3>
+    <button type="button" class="team-card__delete" (click)="onDelete(); $event.stopPropagation()" aria-label="Delete team">
+      Delete
+    </button>
+  </header>
+
+  @if (roster().length > 0) {
+    <div class="team-card__roster">
+      @for (pokemon of roster(); track pokemon.id) {
+        <div class="team-card__member" [title]="pokemon.name">
+          @if (pokemon.spriteUrl) {
+            <img [src]="pokemon.spriteUrl" [alt]="pokemon.name" width="32" height="32" />
+          }
+        </div>
+      }
+    </div>
+
+    <div class="team-card__types">
+      @for (entry of typeDistribution(); track entry.type) {
+        <app-type-badge [type]="entry.type" />
+        <span class="team-card__type-count">×{{ entry.count }}</span>
+      }
+    </div>
+
+    <p class="team-card__total">Combined base stat total: <strong>{{ totalStats() }}</strong></p>
+  } @else {
+    <p class="team-card__loading-note">Roster details load as Pokémon become cached.</p>
+  }
+</article>

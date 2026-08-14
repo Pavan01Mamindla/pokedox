@@ -1,0 +1,30 @@
+<div class="autocomplete">
+  <input
+    class="autocomplete__input"
+    type="text"
+    placeholder="Add a Pokémon…"
+    [ngModel]="query()"
+    (ngModelChange)="onInput($event)"
+    (focus)="onFocus()"
+    (blur)="onBlur()"
+    aria-label="Search Pokémon to add to team"
+    autocomplete="off"
+  />
+
+  @if (isOpen() && query().trim().length > 0) {
+    <ul class="autocomplete__list">
+      @if (results().length === 0) {
+        <li class="autocomplete__empty">No matches for "{{ query() }}"</li>
+      } @else {
+        @for (pokemon of results(); track pokemon.id) {
+          <li class="autocomplete__option" (mousedown)="select(pokemon)">
+            @if (pokemon.spriteUrl) {
+              <img [src]="pokemon.spriteUrl" [alt]="pokemon.name" width="24" height="24" />
+            }
+            <span>{{ pokemon.name }}</span>
+          </li>
+        }
+      }
+    </ul>
+  }
+</div>

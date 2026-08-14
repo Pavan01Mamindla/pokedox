@@ -1,0 +1,52 @@
+<form class="team-form" [formGroup]="form" (ngSubmit)="onSubmit()">
+  <h2 class="team-form__title">Build a team</h2>
+
+  <div class="team-form__field">
+    <label for="team-name">Team name</label>
+    <input
+      id="team-name"
+      type="text"
+      formControlName="name"
+      placeholder="e.g. Kanto Starters"
+      [class.team-form__input--invalid]="showNameError('required') || showNameError('minlength') || showNameError('maxlength') || showNameError('nameTaken')"
+    />
+
+    @if (showNameError('required')) {
+      <p class="team-form__error">Team name is required.</p>
+    } @else if (showNameError('minlength')) {
+      <p class="team-form__error">Name must be at least 3 characters.</p>
+    } @else if (showNameError('maxlength')) {
+      <p class="team-form__error">Name must be 30 characters or fewer.</p>
+    } @else if (showNameError('nameTaken')) {
+      <p class="team-form__error">That name is already taken.</p>
+    } @else if (nameControl.pending && (nameControl.dirty || nameControl.touched)) {
+      <p class="team-form__hint">Checking availability…</p>
+    }
+  </div>
+
+  <div class="team-form__field">
+    <label>Pokémon ({{ selectedPokemon().length }}/{{ maxPokemon }})</label>
+
+    <div class="team-form__chips">
+      @for (pokemon of selectedPokemon(); track pokemon.id) {
+        <span class="team-form__chip">
+          @if (pokemon.spriteUrl) {
+            <img [src]="pokemon.spriteUrl" [alt]="pokemon.name" width="18" height="18" />
+          }
+          {{ pokemon.name }}
+          <button type="button" (click)="removePokemon(pokemon.id)" [attr.aria-label]="'Remove ' + pokemon.name">×</button>
+        </span>
+      }
+    </div>
+
+    @if (selectedPokemon().length < maxPokemon) {
+      <app-pokemon-autocomplete (picked)="addPokemon($event)" />
+    }
+
+    @if (hasSubmitted() && !rosterValid()) {
+      <p class="team-form__error">Pick between {{ minPokemon }} and {{ maxPokemon }} Pokémon.</p>
+    }
+  </div>
+
+  <button type="submit" class="team-form__submit">Create team</button>
+</form>

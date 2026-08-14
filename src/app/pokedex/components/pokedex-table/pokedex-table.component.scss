@@ -1,0 +1,121 @@
+.pokedex-table {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+
+  &__toolbar {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  &__search,
+  &__type-filter,
+  &__page-size {
+    background: var(--color-surface-2);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    color: #fff;
+    border-radius: var(--radius-sm);
+    padding: 9px 12px;
+    font-size: 13px;
+  }
+
+  &__search {
+    flex: 1;
+    min-width: 200px;
+  }
+
+  &__table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--color-surface-2);
+    border-radius: var(--radius-md);
+    overflow: hidden;
+
+    th, td {
+      padding: 10px 12px;
+      text-align: left;
+      font-size: 13px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    th {
+      color: rgba(255, 255, 255, 0.55);
+      font-weight: 600;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      user-select: none;
+    }
+  }
+
+  &__sortable {
+    cursor: pointer;
+
+    &:hover {
+      color: #fff;
+    }
+  }
+
+  &__sort-arrow {
+    color: var(--color-accent);
+    font-size: 9px;
+  }
+
+  &__row {
+    cursor: pointer;
+    transition: background 0.15s ease;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.04);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--color-primary);
+      outline-offset: -2px;
+    }
+  }
+
+  &__name {
+    font-weight: 600;
+    text-transform: capitalize;
+  }
+
+  &__types {
+    display: flex;
+    gap: 4px;
+    flex-wrap: wrap;
+  }
+
+  &__total {
+    font-weight: 700;
+    color: var(--color-accent);
+  }
+
+  &__pagination {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.7);
+
+    button {
+      background: var(--color-surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      color: #fff;
+      border-radius: var(--radius-sm);
+      padding: 6px 14px;
+      cursor: pointer;
+
+      &:disabled {
+        opacity: 0.4;
+        cursor: not-allowed;
+      }
+
+      &:not(:disabled):hover {
+        background: rgba(255, 255, 255, 0.08);
+      }
+    }
+  }
+}

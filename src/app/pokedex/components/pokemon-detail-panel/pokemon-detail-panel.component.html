@@ -1,0 +1,71 @@
+@if (pokemonId() !== null) {
+  <div class="detail-panel__backdrop" (click)="onClose()"></div>
+
+  <aside class="detail-panel" role="dialog" aria-modal="true">
+    <button type="button" class="detail-panel__close" (click)="onClose()" aria-label="Close panel">×</button>
+
+    @switch (state().status) {
+      @case ('loading') {
+        <div class="detail-panel__skeleton">
+          <app-skeleton-block width="96px" height="96px" radius="50%" />
+          <app-skeleton-block width="140px" height="20px" />
+          <app-skeleton-block width="200px" height="14px" />
+          <app-skeleton-block width="100%" height="220px" radius="12px" />
+        </div>
+      }
+      @case ('error') {
+        <app-error-state
+          [message]="state().error ?? 'Could not load this Pokémon.'"
+          (retry)="onRetry()"
+        />
+      }
+      @case ('success') {
+        @if (state().data; as pokemon) {
+          <header class="detail-panel__header">
+            @if (pokemon.spriteUrl) {
+              <img [src]="pokemon.spriteUrl" [alt]="pokemon.name" width="96" height="96" />
+            }
+            <h2 class="detail-panel__name">{{ pokemon.name }}</h2>
+            <div class="detail-panel__types">
+              @for (t of pokemon.types; track t) {
+                <app-type-badge [type]="t" />
+              }
+            </div>
+            <div class="detail-panel__meta">
+              <span>Height: {{ pokemon.height / 10 }} m</span>
+              <span>Weight: {{ pokemon.weight / 10 }} kg</span>
+            </div>
+          </header>
+
+          <section class="detail-panel__chart">
+            <app-stat-radar-chart [stats]="pokemon.stats" />
+            <p class="detail-panel__total">Base stat total: <strong>{{ totalStat() }}</strong></p>
+          </section>
+
+          <section class="detail-panel__abilities">
+            <h3>Abilities</h3>
+            @if (pokemon.abilities && pokemon.abilities.length > 0) {
+              <ul>
+                @for (ability of pokemon.abilities; track ability.name) {
+                  <li>
+                    <span class="detail-panel__ability-name">
+                      {{ ability.name }}
+                      @if (ability.isHidden) {
+                        <em>(hidden)</em>
+                      }
+                    </span>
+                    @if (ability.shortEffect) {
+                      <p class="detail-panel__ability-effect">{{ ability.shortEffect }}</p>
+                    }
+                  </li>
+                }
+              </ul>
+            } @else {
+              <p class="detail-panel__no-abilities">No ability data available.</p>
+            }
+          </section>
+        }
+      }
+    }
+  </aside>
+}

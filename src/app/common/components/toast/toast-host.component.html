@@ -1,0 +1,8 @@
+<div class="toast-host">
+  @for (toast of toastService.messages(); track toast.id) {
+    <div class="toast-host__item" [class.toast-host__item--error]="toast.variant === 'error'">
+      {{ toast.text }}
+      <button type="button" class="toast-host__close" (click)="toastService.dismiss(toast.id)" aria-label="Dismiss">×</button>
+    </div>
+  }
+</div>

@@ -1,0 +1,83 @@
+.team-card {
+  background: var(--color-surface-2);
+  border-radius: var(--radius-md);
+  padding: 16px 18px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  transition: border-color 0.15s ease;
+
+  &--selected {
+    border-color: var(--color-primary);
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.15);
+  }
+
+  &__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  &__name {
+    margin: 0;
+    font-size: 15px;
+  }
+
+  &__delete {
+    background: none;
+    border: 1px solid rgba(220, 53, 69, 0.4);
+    color: var(--color-danger);
+    border-radius: var(--radius-sm);
+    padding: 4px 10px;
+    font-size: 11px;
+    cursor: pointer;
+
+    &:hover {
+      background: rgba(220, 53, 69, 0.1);
+    }
+  }
+
+  &__roster {
+    display: flex;
+    gap: 4px;
+    margin: 10px 0;
+    flex-wrap: wrap;
+  }
+
+  &__member {
+    width: 36px;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.04);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  &__types {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+  }
+
+  &__type-count {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.5);
+    margin-right: 6px;
+  }
+
+  &__total {
+    margin: 0;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  &__loading-note {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.5);
+  }
+}
