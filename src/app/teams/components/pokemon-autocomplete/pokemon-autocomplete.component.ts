@@ -13,12 +13,11 @@ import { SEARCH_DEBOUNCE_MS } from '../../../common/constants/api.constants';
  * and enforces min/max selection.
  */
 @Component({
-  selector: 'app-pokemon-autocomplete',
-  standalone: true,
-  imports: [FormsModule],
-  templateUrl: './pokemon-autocomplete.component.html',
-  styleUrl: './pokemon-autocomplete.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-pokemon-autocomplete',
+    imports: [FormsModule],
+    templateUrl: './pokemon-autocomplete.component.html',
+    styleUrl: './pokemon-autocomplete.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PokemonAutocompleteComponent {
   private readonly store = inject(PokemonStore);

@@ -8,12 +8,11 @@ import { Pokemon } from '../models/pokemon.model';
  * by a single local signal (selectedPokemonId).
  */
 @Component({
-  selector: 'app-pokedex-page',
-  standalone: true,
-  imports: [PokedexTableComponent, PokemonDetailPanelComponent],
-  templateUrl: './pokedex-page.component.html',
-  styleUrl: './pokedex-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-pokedex-page',
+    imports: [PokedexTableComponent, PokemonDetailPanelComponent],
+    templateUrl: './pokedex-page.component.html',
+    styleUrl: './pokedex-page.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PokedexPage {
   protected readonly selectedPokemonId = signal<number | null>(null);

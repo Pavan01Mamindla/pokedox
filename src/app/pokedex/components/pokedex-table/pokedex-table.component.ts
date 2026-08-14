@@ -23,12 +23,11 @@ const POKEMON_TYPES = [
  * Renders loading/empty/error/success per the UI-states requirement.
  */
 @Component({
-  selector: 'app-pokedex-table',
-  standalone: true,
-  imports: [CommonModule, FormsModule, EmptyStateComponent, ErrorStateComponent, SkeletonBlockComponent, TypeBadgeComponent],
-  templateUrl: './pokedex-table.component.html',
-  styleUrl: './pokedex-table.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-pokedex-table',
+    imports: [CommonModule, FormsModule, EmptyStateComponent, ErrorStateComponent, SkeletonBlockComponent, TypeBadgeComponent],
+    templateUrl: './pokedex-table.component.html',
+    styleUrl: './pokedex-table.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PokedexTableComponent implements OnInit {
   private readonly store = inject(PokemonStore);

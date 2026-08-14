@@ -26,12 +26,11 @@ const DEFAULT_TRAINER_ID = 1;
  * once a field is dirty or touched — never on a pristine field.
  */
 @Component({
-  selector: 'app-team-form',
-  standalone: true,
-  imports: [ReactiveFormsModule, PokemonAutocompleteComponent],
-  templateUrl: './team-form.component.html',
-  styleUrl: './team-form.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-team-form',
+    imports: [ReactiveFormsModule, PokemonAutocompleteComponent],
+    templateUrl: './team-form.component.html',
+    styleUrl: './team-form.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TeamFormComponent {
   private readonly api = inject(TeamApiService);

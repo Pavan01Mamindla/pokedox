@@ -11,12 +11,11 @@ import { TypeBadgeComponent } from '../../../pokedex/components/type-badge/type-
  * requirement (task 3).
  */
 @Component({
-  selector: 'app-team-card',
-  standalone: true,
-  imports: [TypeBadgeComponent],
-  templateUrl: './team-card.component.html',
-  styleUrl: './team-card.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-team-card',
+    imports: [TypeBadgeComponent],
+    templateUrl: './team-card.component.html',
+    styleUrl: './team-card.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TeamCardComponent {
   private readonly pokemonStore = inject(PokemonStore);

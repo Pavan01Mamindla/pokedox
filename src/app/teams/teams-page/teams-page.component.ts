@@ -16,12 +16,11 @@ const SELECTED_TEAM_STORAGE_KEY = 'mini-pokedex.selectedTeamId';
  * effect(), and restored on init.
  */
 @Component({
-  selector: 'app-teams-page',
-  standalone: true,
-  imports: [TeamFormComponent, TeamCardComponent, EmptyStateComponent, ErrorStateComponent, SkeletonBlockComponent],
-  templateUrl: './teams-page.component.html',
-  styleUrl: './teams-page.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-teams-page',
+    imports: [TeamFormComponent, TeamCardComponent, EmptyStateComponent, ErrorStateComponent, SkeletonBlockComponent],
+    templateUrl: './teams-page.component.html',
+    styleUrl: './teams-page.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class TeamsPage implements OnInit {
   protected readonly teamStore = inject(TeamStore);

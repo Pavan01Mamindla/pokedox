@@ -16,12 +16,11 @@ import { AsyncState, asyncIdle } from '../../../common/models/async-state.model'
  * toObservable + switchMap.
  */
 @Component({
-  selector: 'app-pokemon-detail-panel',
-  standalone: true,
-  imports: [ErrorStateComponent, SkeletonBlockComponent, TypeBadgeComponent, StatRadarChartComponent],
-  templateUrl: './pokemon-detail-panel.component.html',
-  styleUrl: './pokemon-detail-panel.component.scss',
-  changeDetection: ChangeDetectionStrategy.OnPush,
+    selector: 'app-pokemon-detail-panel',
+    imports: [ErrorStateComponent, SkeletonBlockComponent, TypeBadgeComponent, StatRadarChartComponent],
+    templateUrl: './pokemon-detail-panel.component.html',
+    styleUrl: './pokemon-detail-panel.component.scss',
+    changeDetection: ChangeDetectionStrategy.OnPush
 })
 export class PokemonDetailPanelComponent {
   private readonly store = inject(PokemonStore);
