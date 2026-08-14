@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { of, throwError } from 'rxjs';
+
 import { TeamStore } from './team.store';
 import { TeamApiService } from '../services/team-api.service';
 import { ToastService } from '../../common/components/toast/toast.service';
@@ -11,7 +12,13 @@ describe('TeamStore', () => {
   let toastSpy: jasmine.SpyObj<ToastService>;
 
   const existingTeams: Team[] = [
-    { id: 1, trainerId: 1, name: 'Kanto Starters', pokemonIds: [1, 4, 7], createdAt: '2024-01-01T00:00:00Z' },
+    {
+      id: 1,
+      trainerId: 1,
+      name: 'Kanto Starters',
+      pokemonIds: [1, 4, 7],
+      createdAt: '2024-01-01T00:00:00Z',
+    },
   ];
 
   beforeEach(() => {
@@ -21,79 +28,161 @@ describe('TeamStore', () => {
       'deleteTeam$',
       'isNameTaken$',
     ]);
+
     toastSpy = jasmine.createSpyObj<ToastService>('ToastService', ['show']);
 
     TestBed.configureTestingModule({
       providers: [
         TeamStore,
-        { provide: TeamApiService, useValue: apiSpy },
-        { provide: ToastService, useValue: toastSpy },
+        {
+          provide: TeamApiService,
+          useValue: apiSpy,
+        },
+        {
+          provide: ToastService,
+          useValue: toastSpy,
+        },
       ],
     });
 
     store = TestBed.inject(TeamStore);
   });
 
-  it('loads teams into state$ on success', (done) => {
+  it('loads teams into state$ on success', () => {
     apiSpy.getTeams$.and.returnValue(of(existingTeams));
 
+    const states: any[] = [];
+
     store.state$.subscribe((state) => {
-      if (state.status === 'success') {
-        expect(state.data).toEqual(existingTeams);
-        done();
-      }
+      states.push(state);
     });
 
     store.loadTeams();
+
+    const finalState = states[states.length - 1];
+
+    expect(finalState.status).toBe('success');
+    expect(finalState.data).toEqual(existingTeams);
   });
 
-  it('optimistically adds a team immediately, then confirms with the server result', (done) => {
+  it('optimistically adds a team immediately, then confirms with the server result', () => {
     apiSpy.getTeams$.and.returnValue(of(existingTeams));
-    const savedTeam: Team = { id: 99, trainerId: 1, name: 'Bug Catchers', pokemonIds: [10, 13], createdAt: 'now' };
+
+    const savedTeam: Team = {
+      id: 99,
+      trainerId: 1,
+      name: 'Bug Catchers',
+      pokemonIds: [10, 13],
+      createdAt: 'now',
+    };
+
     apiSpy.createTeam$.and.returnValue(of(savedTeam));
 
-    store.loadTeams();
+    const states: any[] = [];
 
-    let seenOptimistic = false;
     store.state$.subscribe((state) => {
-      if (state.status !== 'success' || !state.data) return;
-
-      if (!seenOptimistic && state.data.length === 2) {
-        seenOptimistic = true;
-        // Optimistic entry should appear immediately with a temporary (negative) id.
-        expect(state.data[0].name).toBe('Bug Catchers');
-        expect(state.data[0].id).toBeLessThan(0);
-      } else if (seenOptimistic && state.data.some((t) => t.id === 99)) {
-        // Confirmed entry replaces the optimistic one with the real server id.
-        expect(state.data.find((t) => t.name === 'Bug Catchers')?.id).toBe(99);
-        done();
-      }
+      states.push(state);
     });
 
-    store.createTeam({ trainerId: 1, name: 'Bug Catchers', pokemonIds: [10, 13] });
+    // Load existing teams.
+    store.loadTeams();
+
+    // Create the new team.
+    store.createTeam({
+      trainerId: 1,
+      name: 'Bug Catchers',
+      pokemonIds: [10, 13],
+    });
+
+    const successStates = states.filter(
+      (state) => state.status === 'success' && state.data
+    );
+
+    // Expected sequence:
+    // 1. Existing teams
+    // 2. Optimistic team
+    // 3. Server-confirmed team
+    expect(successStates.length).toBe(3);
+
+    const initialState = successStates[0];
+    const optimisticState = successStates[1];
+    const confirmedState = successStates[2];
+
+    // Initial state.
+    expect(initialState.data).toEqual(existingTeams);
+
+    // Optimistic state.
+    expect(optimisticState.data.length).toBe(2);
+    expect(optimisticState.data[0].name).toBe('Bug Catchers');
+    expect(optimisticState.data[0].id).toBeLessThan(0);
+
+    // Confirmed server state.
+    expect(confirmedState.data.length).toBe(2);
+
+    const confirmedTeam = confirmedState.data.find(
+      (team: Team) => team.name === 'Bug Catchers'
+    );
+
+    expect(confirmedTeam).toBeDefined();
+    expect(confirmedTeam?.id).toBe(99);
+
+    // Success toast.
+    expect(toastSpy.show).toHaveBeenCalledWith(
+      'Team "Bug Catchers" created.',
+      'success'
+    );
   });
 
-  it('rolls back the optimistic team and shows an error toast when creation fails', (done) => {
+  it('rolls back the optimistic team and shows an error toast when creation fails', () => {
     apiSpy.getTeams$.and.returnValue(of(existingTeams));
-    apiSpy.createTeam$.and.returnValue(throwError(() => new Error('network down')));
 
-    store.loadTeams();
+    apiSpy.createTeam$.and.returnValue(
+      throwError(() => new Error('network down'))
+    );
 
-    const emittedLengths: number[] = [];
+    const states: any[] = [];
+
     store.state$.subscribe((state) => {
-      if (state.status !== 'success' || !state.data) return;
-      emittedLengths.push(state.data.length);
-
-      // Sequence: [1] initial load, [2] optimistic insert, [1] rollback.
-      if (emittedLengths.length === 3) {
-        expect(emittedLengths).toEqual([1, 2, 1]);
-        expect(state.data).toEqual(existingTeams);
-        expect(toastSpy.show).toHaveBeenCalled();
-        expect(toastSpy.show.calls.mostRecent().args[1]).toBe('error');
-        done();
-      }
+      states.push(state);
     });
 
-    store.createTeam({ trainerId: 1, name: 'Doomed Team', pokemonIds: [1] });
+    // Load existing teams.
+    store.loadTeams();
+
+    // Attempt to create a team.
+    store.createTeam({
+      trainerId: 1,
+      name: 'Doomed Team',
+      pokemonIds: [1],
+    });
+
+    const successStates = states.filter(
+      (state) => state.status === 'success' && state.data
+    );
+
+    // Expected sequence:
+    // 1. Initial teams
+    // 2. Optimistic team
+    // 3. Rollback to initial teams
+    expect(successStates.length).toBe(3);
+
+    expect(successStates[0].data).toEqual(existingTeams);
+
+    // Optimistic team exists temporarily.
+    expect(successStates[1].data.length).toBe(2);
+    expect(successStates[1].data[0].name).toBe('Doomed Team');
+    expect(successStates[1].data[0].id).toBeLessThan(0);
+
+    // Rollback restores the original list.
+    expect(successStates[2].data).toEqual(existingTeams);
+
+    // Error toast must be shown.
+    expect(toastSpy.show).toHaveBeenCalled();
+
+    expect(toastSpy.show.calls.mostRecent().args[0]).toBe(
+      "Couldn't create team: network down"
+    );
+
+    expect(toastSpy.show.calls.mostRecent().args[1]).toBe('error');
   });
 });
